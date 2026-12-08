@@ -45,29 +45,31 @@ class Solution {
         return cur;
     }
 
-    string fn2(const string& s, int start) {
+    pair<string, int> fn2(const string& s, int start) {
         string cur;
         int num = 0;
-        for (int i = start; i < s.size(); ++i) {
+        int i = start;
+        for (; i < s.size(); ++i) {
             if (s[i] >= '0' && s[i] <= '9')
                 num = num * 10 + s[i] - '0';
             else if (s[i] == '[') {
                 string sub_str;
-                auto str = fn2(s, i + 1);
+                auto [str, end] = fn2(s, i + 1);
                 while (num--)
                     sub_str += str;
                 cur += sub_str;
-                break;
+                i = end;
+                num = 0;
             } else if (s[i] == ']') {
                 break;
             } else {
                 cur += s[i];
             }
         }
-        return cur;
+        return {std::move(cur), i};
     }
 
-    string decodeString(string s) { return fn1(s); }
+    string decodeString(string s) { return fn2(s, 0).first; }
 };
 // @lc code=end
 
