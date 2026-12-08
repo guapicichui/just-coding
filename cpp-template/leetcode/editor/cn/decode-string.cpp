@@ -58,11 +58,9 @@ class Solution {
                     sub_str += str;
                 cur += sub_str;
                 break;
-            }
-            else if (s[i] == ']') {
+            } else if (s[i] == ']') {
                 break;
-            }
-            else {
+            } else {
                 cur += s[i];
             }
         }
