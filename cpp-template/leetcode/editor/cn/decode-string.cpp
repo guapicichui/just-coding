@@ -45,6 +45,30 @@ class Solution {
         return cur;
     }
 
+    string fn2(const string& s, int start) {
+        string cur;
+        int num = 0;
+        for (int i = start; i < s.size(); ++i) {
+            if (s[i] >= '0' && s[i] <= '9')
+                num = num * 10 + s[i] - '0';
+            else if (s[i] == '[') {
+                string sub_str;
+                auto str = fn2(s, i + 1);
+                while (num--)
+                    sub_str += str;
+                cur += sub_str;
+                break;
+            }
+            else if (s[i] == ']') {
+                break;
+            }
+            else {
+                cur += s[i];
+            }
+        }
+        return cur;
+    }
+
     string decodeString(string s) { return fn1(s); }
 };
 // @lc code=end
