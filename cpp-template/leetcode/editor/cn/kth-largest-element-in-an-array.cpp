@@ -9,6 +9,7 @@
 #include "../common/TreeNode.cpp"
 #include <algorithm>
 #include <iostream>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -154,10 +155,21 @@ class Solution {
         }
         return nums[start];
     }
+    // O(nlogn)
+    int fn4(const vector<int>& nums, int k) {
+        multiset<int> st;
+        for (auto elem : nums)
+            st.insert(elem);
+        auto it = st.begin();
+        for (int i = 0; i < nums.size() - k; ++i)
+            it++;
+        return *it;
+    }
 
   public:
     int findKthLargest(vector<int>& nums, int k) {
-        return fn3(nums, 0, nums.size(), k);
+        // return fn3(nums, 0, nums.size(), k);
+        return fn4(nums, k);
     }
 };
 // @lc code=end
